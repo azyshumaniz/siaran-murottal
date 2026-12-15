@@ -24,7 +24,9 @@ echo "mulai siaran album $ALBUM selama $MENIT menit"
 set +e
 timeout "$((MENIT * 60))" ffmpeg -hide_banner -loglevel warning \
   -re -stream_loop -1 -i "$BERKAS" \
-  -c:v copy -c:a aac -b:a 128k -ar 44100 \
+  -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
+  -pix_fmt yuv420p -g 60 -keyint_min 60 -sc_threshold 0 -r 30 \
+  -c:a aac -b:a 128k -ar 44100 \
   -f flv "$TUJUAN"
 kode=$?
 set -e
